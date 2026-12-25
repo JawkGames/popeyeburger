@@ -1,6 +1,8 @@
 import { LANGUAGES } from './languages.js';
 import { read, save } from './save.js';
 export { LANGUAGES };
+// The title is invariant across all 16 locales.
+export const gameTitle = 'Popeye Burger';
 const data = {
   en: 'Play|Stage|Pause|Resume|Menu|Game over|Continue|Served!|Best|Spinach|Language|Retry',
   tr: 'Oyna|Bölüm|Duraklat|Devam|Menü|Oyun bitti|Devam et|Hazır!|Rekor|Ispanak|Dil|Tekrar',

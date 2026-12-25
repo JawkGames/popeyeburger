@@ -1,14 +1,14 @@
 export const AD_CONFIG = {
-  appId: '',
-  interstitialId: '',
-  rewardedId: '',
-  rewardedInterstitialId: '',
+  appId: 'ca-app-pub-7983529419004158~9867448703',
+  interstitialId: 'ca-app-pub-7983529419004158/9021270895',
+  rewardedId: 'ca-app-pub-7983529419004158/1988958682',
+  rewardedInterstitialId: 'ca-app-pub-7983529419004158/1919153419',
   isTestMode: false,
   interstitialCooldown: 110,
   afterRewardQuiet: 45,
 };
 export const C = {
-  surum: '0.01',
+  surum: '0.02',
   fps: 60,
   speed: 226,
   climb: 177,

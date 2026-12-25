@@ -1,6 +1,6 @@
 # Credits
 
-Original harbor cook, dock characters, ingredients, scenery and cover generated for this project with OpenAI image generation. The source PNG sheets are in assets/src. Sprite cuts, squash poses, flips and segmented food motion use the same sheets.
+Popeye Burger uses studio-supplied art from JawkGames/popeyedigdog (04d8174, tools/kaynak/popeye_ham.png) for the idle frame and movement reference, and JawkGames/popeyetank (4a75fc6, assets/src/hero.png) for the action and portrait reference. Matching movement and action sheets were adapted with OpenAI image generation. The cover combines the portrait and harbor scene. Dock characters, ingredients and scenery were generated for this project. The source PNG sheets are in assets/src. Sprite cuts, squash poses, flips and segmented food motion use the same sheets.
 
 Phaser 4.3.0 by Phaser Studio, MIT. See lib/LICENSE.md and https://www.npmjs.com/package/phaser/v/4.3.0.
 

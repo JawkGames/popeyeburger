@@ -1,6 +1,6 @@
-# Liman lokantası — v0.01
+# Popeye Burger — v0.02
 
-Kırmızı bandanalı aşçı dört siparişi hazırlar. Dümen simgeli tabağı önce tamamlamak 1200 ek puan verir. Öncelik her teslimatta değişir. Dört tabak tamamlanınca yeni rıhtıma geçilir.
+Popeye dört siparişi hazırlar. Dümen simgeli tabağı önce tamamlamak 1200 ek puan verir. Öncelik her teslimatta değişir. Dört tabak tamamlanınca yeni rıhtıma geçilir.
 
 ## Kontroller
 - Oklar, WASD veya sol yön takımı. Merdiven hizasında yukarı veya aşağı.
@@ -29,5 +29,18 @@ Hız bölüm başına %2,6 artar, üst sınır 1,85 kat. Rota seçiminde 0–85 
 ## Bölüm biçimi
 js/config.js içindeki designs satırı merdiven dizgesi, sütun düzeni numarası ve düşman dizgesidir. Örneğin '0258 146 0378 258 047', 0, '00' altı katlı ilk bölümdür. Boşluklar kat aralarını ayırır. Her rakamın x değeri 224 + 104 × rakamdır. Katlar 138–552 arasında eşit aralıklıdır. Tabaklar sütunlarla aynı x değerinde, ilk malzeme y=660, katman aralığı 12. Dar bölümlerde bazı katmanlar aynı katta başlar. 24 kayıt sonrasında bölüm numarasıyla tohumlanan üretici 4–6 kat, kat arası 3 merdiven ve en fazla 9 düşman seçer.
 
+## AdMob
+Android manifestine yalnız uygulama kimliği yazılır. Reklam birimlerini js/ads.js yapılandırmadan okur.
+
+Alan | Kimlik
+---|---
+appId | ca-app-pub-7983529419004158~9867448703
+interstitialId | ca-app-pub-7983529419004158/9021270895
+rewardedId | ca-app-pub-7983529419004158/1988958682
+rewardedInterstitialId | ca-app-pub-7983529419004158/1919153419
+
 ## Geçmiş
+
+v0.02 — Popeye hareketleri, ıspanak pozu, darbe ve hamburger kutlaması eklendi. Kapak, simge ve reklam kimlikleri yenilendi. Bölüm başındaki +1 kutu için ödüllü geçiş, devam için ödüllü video kullanılır.
+
 v0.01 — İlk sürüm. Özgün aşçı, liman siparişleri, 16 dil, Android hazırlığı ve tarayıcı kontrolü. AdMob kimlikleri boş. Android paketi üretilmedi.

@@ -14,18 +14,20 @@ with sync_playwright() as pw:
  p.wait_for_timeout(1400)
  assert not errors,errors
  state=lambda:p.evaluate('window.harborState()')
- assert state()['mode']=='menu'
+ assert state()['mode']=='menu' and state()['assets']==4 and p.title()=='Popeye Burger'
  p.mouse.click(900,435);p.wait_for_timeout(250)
  assert state()['mode']=='intro',state()
  p.mouse.click(640,350);p.wait_for_timeout(200)
  assert state()['mode']=='play' and state()['stage']==1
  positions=set()
  for i in range(20):
-  if i in (0,6,12):p.keyboard.press('Space')
+  if i==0:
+   p.keyboard.press('Space');p.wait_for_timeout(100)
+   assert state()['cans']==2 and state()['power']>0,state()
   k=['ArrowLeft','ArrowRight'][i%2]
   p.keyboard.down(k);p.wait_for_timeout(1000);p.keyboard.up(k)
   positions.add(round(state()['x']))
   assert not errors,errors
- assert len(positions)>2 and state()['time']>16,state()
+ assert len(positions)>2 and state()['time']>16 and state()['mode']=='play' and state()['cans']==2,state()
  print('PASS',state())
  b.close()

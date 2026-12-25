@@ -3,7 +3,7 @@ import { World } from './game.js';
 import { audio } from './audio.js';
 import { ads } from './ads.js';
 import { platform } from './platform.js';
-import { LANGUAGES, t, select } from './i18n.js';
+import { LANGUAGES, t, select, gameTitle } from './i18n.js';
 import atlas from './atlas.js';
 const w = new World(),
   native = platform.isNativeApp(),
@@ -17,7 +17,11 @@ if (location.search === '?smoke')
     x: w.p?.x,
     time: w.time,
     score: w.score,
+    cans: w.cans,
+    power: w.power,
+    assets: Object.keys(images).length,
   });
+document.title = gameTitle;
 platform.applyBodyClass();
 let c,
   canvas,
@@ -96,8 +100,8 @@ function actor(a, frame) {
   c.save();
   c.translate(a.x, a.y - h / 2);
   if (a.dir < 0) c.scale(-1, 1);
-  if (hero && w.flash > 0) c.rotate(-0.5);
-  if (a.rail !== null && Math.floor(a.walk * 9) % 2) c.scale(-1, 1);
+  if (hero && w.flash > 0) c.rotate(-0.09);
+  if (!hero && a.rail !== null && Math.floor(a.walk * 9) % 2) c.scale(-1, 1);
   if (hero && w.power && !w.low) {
     c.shadowColor = gold;
     c.shadowBlur = 15;
@@ -186,13 +190,13 @@ function drawStage() {
     w.mode === 'clear'
       ? 5
       : w.flash > 0
-        ? 1
+        ? 6
         : w.flex > 0
           ? 4
           : w.p.rail !== null
-            ? 3
+            ? [3, 9, 7, 9][Math.floor(w.p.walk * 9) % 4]
             : w.p.moving
-              ? 1 + (Math.floor(w.p.walk * 10) % 2)
+              ? [1, 8, 2, 8][Math.floor(w.p.walk * 11) % 4]
               : 0,
   );
   for (const e of w.effects)
@@ -255,8 +259,7 @@ function paint() {
   buttons = [];
   if (w.mode === 'menu') {
     art('cover', 640, 360, 1280, 720);
-    text('P O P E Y E', 899, 149, 62, cream, 497, 12);
-    text('BURGER', 899, 240, 110, gold, 552, 16);
+    if (!images.cover) text(gameTitle, 899, 192, 64, gold, 552, 10);
     text('★   ' + t(8) + '   ' + w.best + '   ★', 899, 328, 28, cream, 450, 6);
     button(t(0), 899, 435, 360, 95, () => w.start(), red, 47);
     button(t(10), 899, 555, 296, 68, () => (popup = true), teal);
@@ -295,7 +298,7 @@ function paint() {
       button(t(0) + '  ▶', 640, 354, 317, 85, () => (w.mode = 'play'), red, 36);
       button('▶  +1 ' + t(9), 640, 473, 316, 67, () => reward(false), teal);
     } else if (w.mode === 'clear') {
-      art('0-5', 640, 382 + 10 * Math.sin(performance.now() / 110), 182, 234);
+      art('0-5', 640, 382 + 10 * Math.sin(performance.now() / 110), 204, 234);
       text('★  ' + w.score + '  ★', 640, 532, 32, red);
     } else {
       const over = w.mode === 'over';
@@ -470,7 +473,7 @@ class Harbor extends Phaser.Scene {
 }
 let loaded = 0;
 await Promise.all(
-  ['dock', 'cast'].map(async (name) => {
+  ['cover', 'hero', 'dock', 'cast'].map(async (name) => {
     const img = new Image();
     img.src = 'assets/' + name + '.webp';
     try {
@@ -478,7 +481,7 @@ await Promise.all(
       images[name] = img;
     } catch {}
     document.querySelector('#color').style.clipPath =
-      'inset(0 ' + (100 - ++loaded * 50) + '% 0 0)';
+      'inset(0 ' + (100 - ++loaded * 25) + '% 0 0)';
   }),
 );
 await new Promise((resolve) => setTimeout(resolve, 120));
