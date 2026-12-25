@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"
+  />
+  <title>Popeye Burger</title
+  ><link rel="icon" href="assets/icon.png" />
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: none;
+      user-select: none;
+    }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #163d42 url(assets/dock.webp) center top/cover fixed;
+    }
+    body:before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: #102932bb;
+      backdrop-filter: blur(14px);
+    }
+    canvas,
+    #load {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(100vw, 177.77778vh);
+      height: min(100vh, 56.25vw);
+    }
+    #load {
+      z-index: 2;
+      background: #153331;
+    }
+    #load div {
+      position: absolute;
+      inset: 0;
+      background: url(assets/dock.webp) center top/101% 174%;
+      filter: grayscale(1);
+    }
+    #load #color {
+      filter: none; transition:clip-path 100ms linear;
+      clip-path: inset(0 100% 0 0);
+    }
+  </style>
+  <body>
+    <section id="load">
+      <div></div>
+      <div id="color"></div>
+    </section>
+    <script src="lib/phaser.min.js"></script>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
